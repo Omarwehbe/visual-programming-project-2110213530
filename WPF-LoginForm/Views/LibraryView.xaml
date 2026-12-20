@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="WPF_LoginForm.Views.LibraryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:WPF_LoginForm.Views"
+             xmlns:viewModel="clr-namespace:WPF_LoginForm.ViewModels"
+             xmlns:customControl="clr-namespace:WPF_LoginForm.CustomControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             Background="Transparent">
+    <UserControl.Resources>
+        <Style x:Key="RemoveButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#a32d3a"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="Montserrat"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="10"
+                                Background="{TemplateBinding Background}">
+                            <ContentPresenter VerticalAlignment="Center"
+                                              HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#d9534f"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Label Content="Library " 
+               FontSize="40" 
+               Foreground="White" 
+               Margin="-10,-10,10,10"/>
+        <TextBlock Text="click Remove to delete a game"
+                   Foreground="#8f98a0"
+                   FontSize="12"
+                   FontFamily="Montserrat"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Top"
+                   Margin="0,30,15,0"/>
+        <ScrollViewer VerticalScrollBarVisibility="Hidden"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Height="400"
+                      HorizontalAlignment="Stretch"
+                      Margin="0,50,10,0"
+                      Background="#16202c"
+                      Padding="0,10,0,0">
+            <StackPanel x:Name="StackPanel">
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
